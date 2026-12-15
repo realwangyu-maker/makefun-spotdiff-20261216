@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="brand"><span class="lamp">🏮</span><div><h1>Twin Lanterns</h1><p>Spot the difference · night-market hunt</p></div></div>
+  <div class="stats">
+    <div class="stat big"><label>LEFT TO FIND</label><strong id="remaining">10</strong></div>
+    <div class="stat"><label>FOUND</label><strong id="found">0 / 10</strong><div id="dots"></div></div>
+    <div class="stat"><label>TIME</label><strong id="timer">2:30</strong><div class="bar"><i id="timebar"></i></div></div>
+    <div class="stat"><label>SCORE</label><strong id="score">0</strong><small id="combo">combo ×1</small></div>
+    <div class="stat"><label>HINTS</label><strong id="hints">✦ ✦ ✦</strong><small>press H</small></div>
+  </div>
+</header>
+<nav id="levels">
+  <button data-level="0" class="active">1 · Lantern Market</button>
+  <button data-level="1">2 · Harbor at Dawn</button>
+  <button data-level="2">3 · Glass Greenhouse</button>
+  <span class="spacer"></span>
+  <button id="hintBtn">✦ Hint</button>
+  <button id="zoomBtn">🔍 Lens: off</button>
+  <button id="restartBtn">↻ Restart</button>
+</nav>
+<main id="stage">
+  <figure><canvas id="left" width="560" height="420"></canvas><figcaption>◀ ORIGINAL</figcaption></figure>
+  <div id="versus">≠</div>
+  <figure><canvas id="right" width="560" height="420"></canvas><figcaption>TWIN ▶ click either picture</figcaption></figure>
+  <div id="overlay" hidden>
+    <div class="card"><div id="stars">★★★</div><h2 id="overlayTitle">Every difference found!</h2>
+    <p id="overlayText"></p><button id="nextBtn">Next scene →</button></div>
+  </div>
+</main>
+<footer>
+  <span id="message">Two pictures, ten quiet lies. Click a difference on either side — a wrong guess costs 5 seconds.</span>
+  <span class="keys">Mouse click · Arrow keys move the ring · Enter marks · H hint · L lens</span>
+</footer>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
